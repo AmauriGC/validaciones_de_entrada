@@ -1,0 +1,971 @@
+{% extends "index.html" %} {% load static %} {% block head %}
+<script defer src="{% static 'js/workshop.js' %}"></script>
+{% endblock %} {% block content %}
+<nav class="navbar navbar-expand-lg bg-body-tertiary fixed-top navbar-aurora">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="#top">
+      <img class="brand-mark" src="{% static 'img/logo.svg' %}" alt="Café Aurora" />
+      <span class="fw-bold">Café Aurora</span>
+    </a>
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#nav"
+      aria-controls="nav"
+      aria-expanded="false"
+      aria-label="Abrir menú"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+        <li class="nav-item"><a class="nav-link" href="#top">Inicio</a></li>
+        <li class="nav-item"><a class="nav-link" href="#guia">Guía</a></li>
+        <li class="nav-item"><a class="nav-link" href="#taller">Taller</a></li>
+        <li class="nav-item"><a class="nav-link" href="#form">Formulario</a></li>
+        <li class="nav-item"><a class="nav-link" href="#registros">Registros</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="container">
+    <div class="row align-items-center justify-content-center">
+      <div class="col-lg-10">
+        <div class="glass p-4 p-md-5 hero-card reveal">
+          <div class="row g-4 align-items-center">
+            <div class="col-lg-7">
+              <div class="hero-badge mb-3"><i class="bi bi-cup-hot"></i>Validaciones reactivas · Django + HTML5</div>
+              <h1 class="display-5 fw-bold mb-2">
+                Un lugar para <span class="accent" data-typewriter="validar|aprender|probar|corregir">validar</span>
+              </h1>
+              <p class="lead text-body-secondary">
+                Demo: el navegador valida mientras escribes y Django confirma en el backend.
+              </p>
+              <div class="d-flex flex-wrap gap-2">
+                <a class="btn btn-aurora" href="#form"><i class="bi bi-ui-checks-grid me-2"></i>Ir al formulario</a>
+                <a class="btn btn-aurora-outline" href="#registros"
+                  ><i class="bi bi-journal-text me-2"></i>Ver registros</a
+                >
+                <a class="btn btn-outline-secondary" href="#form"><i class="bi bi-arrow-down me-2"></i>Explorar</a>
+              </div>
+            </div>
+            <div class="col-lg-5">
+              <div class="row g-3">
+                <div class="col-6">
+                  <div class="glass p-3 kpi reveal">
+                    <div class="text-body-secondary small">Campos</div>
+                    <div class="value"><span data-count="6">0</span></div>
+                    <div class="text-body-secondary small">validados</div>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="glass p-3 kpi reveal">
+                    <div class="text-body-secondary small">Pasos</div>
+                    <div class="value"><span data-count="3">0</span></div>
+                    <div class="text-body-secondary small">del wizard</div>
+                  </div>
+                </div>
+                <div class="col-12">
+                  <div class="glass p-3 rounded-4 reveal">
+                    <div class="d-flex justify-content-between align-items-center">
+                      <div>
+                        <div class="fw-semibold">Tip del barista</div>
+                        <div class="text-body-secondary">Mira el <code>pattern</code> y el mensaje del backend.</div>
+                      </div>
+                      <a class="btn btn-sm btn-aurora" href="#form">Probar</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="section" id="guia">
+    <div class="container">
+      <div class="row g-4 align-items-start">
+        <div class="col-lg-6 reveal">
+          <h2 class="h2 fw-bold mb-2">Guía: validaciones de entrada</h2>
+          <p class="text-body-secondary">
+            Esta guía explica cómo se combinan las validaciones del navegador (frontend) con las validaciones de Django
+            (backend). La idea es: <span class="fw-semibold">validar temprano</span> para dar buen feedback y
+            <span class="fw-semibold">validar siempre</span> en el servidor.
+          </p>
+
+          <div class="glass p-4 rounded-4 mb-3">
+            <div class="fw-bold mb-2"><i class="bi bi-1-circle me-2"></i>Patrones (regex) reutilizables</div>
+            <div class="text-body-secondary">
+              Los formatos (CURP, RFC, dirección, nombre) se definen en <code>validaciones/patterns.py</code>. Se usan
+              en dos lugares: atributo <code>pattern</code> del input (frontend) y <code>re.fullmatch</code> (backend).
+            </div>
+          </div>
+
+          <div class="glass p-4 rounded-4 mb-3">
+            <div class="fw-bold mb-2">
+              <i class="bi bi-2-circle me-2"></i>Formulario (ModelForm) + <code>clean_*</code>
+            </div>
+            <div class="text-body-secondary">
+              El formulario vive en <code>validaciones/forms.py</code> como <code>ValidacionesEntradaForm</code>. Aquí
+              se definen: tipos (EmailField/IntegerField), límites (min/max) y validaciones extra en métodos
+              <code>clean_campo</code>.
+            </div>
+          </div>
+
+          <div class="glass p-4 rounded-4">
+            <div class="fw-bold mb-2"><i class="bi bi-3-circle me-2"></i>Modelo (persistencia)</div>
+            <div class="text-body-secondary">
+              Cuando el backend valida, se guarda en <code>validaciones/models.py</code> como
+              <code>RegistroEntrada</code>. Abajo puedes ver la tabla con los últimos registros guardados.
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6 reveal">
+          <div class="glass p-4 rounded-4 mb-3">
+            <div class="fw-bold mb-2"><i class="bi bi-4-circle me-2"></i>Frontend reactivo (tiempo real)</div>
+            <div class="text-body-secondary">
+              La validación mientras escribes se hace con la Constraint Validation API:
+              <code>checkValidity()</code>, <code>validity.*</code> y <code>setCustomValidity()</code>. Se aplican
+              clases Bootstrap <code>is-valid</code>/<code>is-invalid</code> y se llenan los
+              <code>invalid-feedback</code>.
+            </div>
+          </div>
+
+          <div class="glass p-4 rounded-4 mb-3">
+            <div class="fw-bold mb-2"><i class="bi bi-5-circle me-2"></i>Backend (fuente de verdad)</div>
+            <div class="text-body-secondary">
+              En <code>validaciones/views.py</code> se procesa el POST. Si <code>form.is_valid()</code> falla, Django
+              regresa <code>form.errors</code> (mensajes por campo). Esto es lo que protege el sistema aunque el usuario
+              desactive JavaScript.
+            </div>
+          </div>
+
+          <div class="glass p-4 rounded-4">
+            <div class="fw-bold mb-2"><i class="bi bi-6-circle me-2"></i>Cómo usarlo (prueba rápida)</div>
+            <ol class="text-body-secondary mb-0">
+              <li>Escribe datos inválidos: verás feedback inmediato (frontend).</li>
+              <li>Corrige y avanza de paso en paso.</li>
+              <li>Al enviar, si algo no cumple en backend verás errores por campo.</li>
+              <li>Si todo está OK, se guarda y aparece en la tabla.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section pt-0 pb-2" id="taller">
+    <div class="container">
+      <div class="row g-3">
+        <div class="col-12 reveal">
+          <h2 class="h3 fw-bold mb-2">Taller interactivo (como si lo programaras)</h2>
+          <p class="text-body-secondary mb-0">
+            Aquí eliges un regex (sin escribirlo), lo pruebas en tiempo real y ves el código que normalmente agregarías
+            a tu proyecto.
+          </p>
+        </div>
+
+        <div class="col-12 col-lg-6 reveal">
+          <div class="glass p-3 rounded-4 h-100">
+            <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
+              <div class="fw-bold"><i class="bi bi-list-check me-2"></i>1) Elige un regex de la lista</div>
+              <span class="hero-badge"><i class="bi bi-braces"></i>Presets</span>
+            </div>
+
+            <div class="mb-2">
+              <label class="form-label" for="regexPreset">Regex disponible</label>
+              <select class="form-select" id="regexPreset"></select>
+            </div>
+
+            <div class="mb-2">
+              <label class="form-label" for="regexPattern">Patrón seleccionado</label>
+              <input class="form-control font-monospace" id="regexPattern" readonly />
+              <div class="form-text">
+                Este string se puede usar como <code>pattern</code> en HTML y como constante en Python.
+              </div>
+            </div>
+
+            <div class="mb-2">
+              <label class="form-label" for="regexTest">Prueba escribiendo</label>
+              <input class="form-control" id="regexTest" placeholder="Escribe un valor para probar..." />
+            </div>
+
+            <div class="small" id="regexStatus"></div>
+
+            <hr class="my-3" />
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-6 reveal">
+          <div class="glass p-3 rounded-4 h-100">
+            <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
+              <div class="fw-bold"><i class="bi bi-terminal me-2"></i>2) Mira el código que generarías</div>
+              <span class="hero-badge"><i class="bi bi-filetype-py"></i>Snippets</span>
+            </div>
+
+            <ul class="nav nav-tabs" id="codeTabs" role="tablist">
+              <li class="nav-item" role="presentation">
+                <button
+                  class="nav-link active"
+                  data-bs-toggle="tab"
+                  data-bs-target="#tabPatterns"
+                  type="button"
+                  role="tab"
+                >
+                  patterns.py
+                </button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabForms" type="button" role="tab">
+                  forms.py
+                </button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabHtml" type="button" role="tab">
+                  HTML
+                </button>
+              </li>
+            </ul>
+
+            <div class="tab-content border border-top-0 rounded-bottom-4 bg-light p-3">
+              <div class="tab-pane fade show active" id="tabPatterns" role="tabpanel">
+                <pre class="mb-0"><code id="codePatterns" class="small"></code></pre>
+              </div>
+              <div class="tab-pane fade" id="tabForms" role="tabpanel">
+                <pre class="mb-0"><code id="codeForms" class="small"></code></pre>
+              </div>
+              <div class="tab-pane fade" id="tabHtml" role="tabpanel">
+                <pre class="mb-0"><code id="codeHtml" class="small"></code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 reveal">
+          <div class="glass p-3 rounded-4 mt-2">
+            <div class="d-flex flex-column align-items-center justify-content-between flex-wrap gap-1">
+              <div class="fw-bold mb-1"><i class="bi bi-lightbulb me-2"></i>Cómo se construye un regex (mini-guía)</div>
+              <div class="accordion w-100" id="regexHelp">
+                <div class="accordion-item">
+                  <h2 class="accordion-header" id="regexStep1Header">
+                    <button
+                      class="accordion-button"
+                      type="button"
+                      data-bs-toggle="collapse"
+                      data-bs-target="#regexStep1"
+                      aria-expanded="true"
+                      aria-controls="regexStep1"
+                    >
+                      Paso 1) Describe el formato + ejemplos
+                    </button>
+                  </h2>
+                  <div
+                    id="regexStep1"
+                    class="accordion-collapse collapse show"
+                    aria-labelledby="regexStep1Header"
+                    data-bs-parent="#regexHelp"
+                  >
+                    <div class="accordion-body text-body-secondary">
+                      <div class="mb-2 small">
+                        Antes de escribir símbolos, escribe esto en español: “Qué acepto” y “qué rechazo”.
+                      </div>
+                      <ol class="mb-0 small">
+                        <li>
+                          Define el formato: longitud, mayúsculas/minúsculas, separadores (espacios, <code>-</code>,
+                          <code>#</code>, <code>.</code>), etc.
+                        </li>
+                        <li>Escribe 2–3 ejemplos válidos y 2–3 inválidos (los usarás para probar).</li>
+                        <li>Construye el regex por partes y prueba cada cambio.</li>
+                      </ol>
+
+                      <div class="mt-2">
+                        <div class="fw-semibold small mb-2">Ejemplos rápidos (válidos vs inválidos)</div>
+                        <div class="table-responsive">
+                          <table class="table table-sm table-hover align-middle mb-0">
+                            <thead class="table-light">
+                              <tr class="text-secondary small">
+                                <th style="width: 18%">Campo</th>
+                                <th>Válido (debería pasar)</th>
+                                <th>Inválido (debería fallar)</th>
+                              </tr>
+                            </thead>
+                            <tbody class="small">
+                              <tr>
+                                <td class="fw-semibold">RFC</td>
+                                <td><code>GOCC050221XXX</code> (13, MAYÚSCULAS)</td>
+                                <td><code>gocc050221xxx</code> (minúsculas) / <code>GOCC050221XX</code> (corto)</td>
+                              </tr>
+                              <tr>
+                                <td class="fw-semibold">CURP</td>
+                                <td><code>GOCC050221HDFRRL09</code> (18, MAYÚSCULAS)</td>
+                                <td>
+                                  <code>GOCC050221HDFRRL0</code> (17) / <code>GOCC050221hDFRRL09</code> (minúscula)
+                                </td>
+                              </tr>
+                              <tr>
+                                <td class="fw-semibold">Dirección</td>
+                                <td><code>Av. Universidad #100, Col. Centro</code></td>
+                                <td><code>Av. Centro @ 10</code> (carácter <code>@</code> no permitido)</td>
+                              </tr>
+                            </tbody>
+                          </table>
+                        </div>
+                        <div class="form-text">
+                          La idea: primero define ejemplos, luego ajustas el patrón hasta que los “válidos” pasen y los
+                          “inválidos” fallen.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="accordion-item">
+                  <h2 class="accordion-header" id="regexStep2Header">
+                    <button
+                      class="accordion-button collapsed"
+                      type="button"
+                      data-bs-toggle="collapse"
+                      data-bs-target="#regexStep2"
+                      aria-expanded="false"
+                      aria-controls="regexStep2"
+                    >
+                      Paso 2) Anclas: <code>^</code> y <code>$</code>
+                    </button>
+                  </h2>
+                  <div
+                    id="regexStep2"
+                    class="accordion-collapse collapse"
+                    aria-labelledby="regexStep2Header"
+                    data-bs-parent="#regexHelp"
+                  >
+                    <div class="accordion-body text-body-secondary">
+                      <div class="mb-2">
+                        <code>^</code> obliga a que el patrón empiece al inicio y <code>$</code> al final. Sirve para
+                        validar <span class="fw-semibold">todo el texto</span>, no solo una parte.
+                      </div>
+                      <div class="small">
+                        Ejemplo: <code>^[A-Z]{3}$</code> acepta exactamente 3 letras (no 2, no 4, no texto extra).
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="accordion-item">
+                  <h2 class="accordion-header" id="regexStep3Header">
+                    <button
+                      class="accordion-button collapsed"
+                      type="button"
+                      data-bs-toggle="collapse"
+                      data-bs-target="#regexStep3"
+                      aria-expanded="false"
+                      aria-controls="regexStep3"
+                    >
+                      Paso 3) Clases: <code>[]</code>, rangos y negación
+                    </button>
+                  </h2>
+                  <div
+                    id="regexStep3"
+                    class="accordion-collapse collapse"
+                    aria-labelledby="regexStep3Header"
+                    data-bs-parent="#regexHelp"
+                  >
+                    <div class="accordion-body text-body-secondary">
+                      <div class="mb-2 small">
+                        <code>[A-Z]</code> es “una letra A a Z”. Puedes combinar: <code>[A-Z0-9]</code>. Si pones
+                        <code>^</code> al inicio dentro de <code>[]</code>, niega: <code>[^0-9]</code> significa
+                        “cualquier cosa excepto dígitos”.
+                      </div>
+                      <div class="small">
+                        Ejemplo (dirección): <code>^[A-Za-z0-9.,#\- ]+$</code> permite letras, números, <code>.</code>,
+                        <code>,</code>, <code>#</code>, guion y espacios.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="accordion-item">
+                  <h2 class="accordion-header" id="regexStep4Header">
+                    <button
+                      class="accordion-button collapsed"
+                      type="button"
+                      data-bs-toggle="collapse"
+                      data-bs-target="#regexStep4"
+                      aria-expanded="false"
+                      aria-controls="regexStep4"
+                    >
+                      Paso 4) Cuantificadores: cuánto se repite
+                    </button>
+                  </h2>
+                  <div
+                    id="regexStep4"
+                    class="accordion-collapse collapse"
+                    aria-labelledby="regexStep4Header"
+                    data-bs-parent="#regexHelp"
+                  >
+                    <div class="accordion-body text-body-secondary">
+                      <div class="mb-2 small">
+                        <code>{18}</code> exactamente 18, <code>{3,50}</code> entre 3 y 50, <code>+</code> uno o más,
+                        <code>*</code> cero o más, <code>?</code> opcional.
+                      </div>
+                      <div class="small">
+                        Ejemplo (RFC): <code>^[A-ZÑ&]{4}\d{6}[A-Z0-9]{3}$</code> usa <code>{4}</code>,
+                        <code>{6}</code> y <code>{3}</code> para controlar longitudes.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="accordion-item">
+                  <h2 class="accordion-header" id="regexStep5Header">
+                    <button
+                      class="accordion-button collapsed"
+                      type="button"
+                      data-bs-toggle="collapse"
+                      data-bs-target="#regexStep5"
+                      aria-expanded="false"
+                      aria-controls="regexStep5"
+                    >
+                      Paso 5) Grupos y alternación: <code>()</code> y <code>|</code>
+                    </button>
+                  </h2>
+                  <div
+                    id="regexStep5"
+                    class="accordion-collapse collapse"
+                    aria-labelledby="regexStep5Header"
+                    data-bs-parent="#regexHelp"
+                  >
+                    <div class="accordion-body text-body-secondary">
+                      <div class="mb-2 small">
+                        <code>(a|b)</code> significa “a o b”. Útil cuando aceptas varios formatos.
+                      </div>
+                      <div class="small">Ejemplo: <code>^(Casa|Depto)\s\d+$</code> valida “Casa 12” o “Depto 3”.</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="accordion-item">
+                  <h2 class="accordion-header" id="regexStep6Header">
+                    <button
+                      class="accordion-button collapsed"
+                      type="button"
+                      data-bs-toggle="collapse"
+                      data-bs-target="#regexStep6"
+                      aria-expanded="false"
+                      aria-controls="regexStep6"
+                    >
+                      Paso 6) Espacios y separadores
+                    </button>
+                  </h2>
+                  <div
+                    id="regexStep6"
+                    class="accordion-collapse collapse"
+                    aria-labelledby="regexStep6Header"
+                    data-bs-parent="#regexHelp"
+                  >
+                    <div class="accordion-body text-body-secondary">
+                      <div class="mb-2 small">
+                        <code>\s</code> es “un espacio en blanco”. Si quieres permitir solo espacios normales,
+                        normalmente agregas un espacio literal dentro de una clase: <code>[ ... ]</code>.
+                      </div>
+                      <div class="small">
+                        Ojo con el guion dentro de <code>[]</code>: para que sea literal colócalo al final o escápalo
+                        <code>\-</code>.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="accordion-item">
+                  <h2 class="accordion-header" id="regexStep7Header">
+                    <button
+                      class="accordion-button collapsed"
+                      type="button"
+                      data-bs-toggle="collapse"
+                      data-bs-target="#regexStep7"
+                      aria-expanded="false"
+                      aria-controls="regexStep7"
+                    >
+                      Paso 7) Escape: caracteres especiales
+                    </button>
+                  </h2>
+                  <div
+                    id="regexStep7"
+                    class="accordion-collapse collapse"
+                    aria-labelledby="regexStep7Header"
+                    data-bs-parent="#regexHelp"
+                  >
+                    <div class="accordion-body text-body-secondary">
+                      <div class="mb-2">
+                        Algunos símbolos significan “reglas” y no “texto literal”. Para buscarlos como texto se escapan:
+                        <code>.</code> <code>+</code> <code>*</code> <code>?</code> <code>(</code> <code>)</code>
+                        <code>[</code> <code>]</code> <code>{</code> <code>}</code> <code>^</code> <code>$</code>
+                        <code>|</code>.
+                      </div>
+                      <div class="small">
+                        Ejemplo: para un punto literal se usa <code>\.</code> (no <code>.</code>).
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="accordion-item">
+                  <h2 class="accordion-header" id="regexStep8Header">
+                    <button
+                      class="accordion-button collapsed"
+                      type="button"
+                      data-bs-toggle="collapse"
+                      data-bs-target="#regexStep8"
+                      aria-expanded="false"
+                      aria-controls="regexStep8"
+                    >
+                      Paso 8) JS vs Python: escapado y <code>r"..."</code>
+                    </button>
+                  </h2>
+                  <div
+                    id="regexStep8"
+                    class="accordion-collapse collapse"
+                    aria-labelledby="regexStep8Header"
+                    data-bs-parent="#regexHelp"
+                  >
+                    <div class="accordion-body text-body-secondary">
+                      <div class="mb-2 small">
+                        En Python es común declarar patrones como <code>r"..."</code> para evitar que <code>\</code>
+                        se interprete dos veces. En HTML/JS, el patrón viaja como texto, así que debes asegurarte de que
+                        el backslash llegue bien.
+                      </div>
+                      <div class="small">
+                        Ejemplo: dígito es <code>\d</code>. En Python suele ser <code>r"\d"</code>. En JS es
+                        <code>new RegExp("\\d")</code> (doble escape en strings).
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="accordion-item">
+                  <h2 class="accordion-header" id="regexStep9Header">
+                    <button
+                      class="accordion-button collapsed"
+                      type="button"
+                      data-bs-toggle="collapse"
+                      data-bs-target="#regexStep9"
+                      aria-expanded="false"
+                      aria-controls="regexStep9"
+                    >
+                      Paso 9) Checklist final (errores comunes)
+                    </button>
+                  </h2>
+                  <div
+                    id="regexStep9"
+                    class="accordion-collapse collapse"
+                    aria-labelledby="regexStep9Header"
+                    data-bs-parent="#regexHelp"
+                  >
+                    <div class="accordion-body text-body-secondary">
+                      <ul class="mb-0 small">
+                        <li>No anclar (<code>^</code> y <code>$</code>) y terminar validando “parcial”.</li>
+                        <li>
+                          Usar <code>.</code> pensando que es punto literal (en realidad es “cualquier carácter”).
+                        </li>
+                        <li>Olvidar mayúsculas/minúsculas (CURP/RFC suelen requerir MAYÚSCULAS).</li>
+                        <li>
+                          Permitir espacios al inicio/fin: en backend conviene <code>.strip()</code> antes de validar.
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section pt-3" id="form">
+    <div class="container">
+      <div class="row g-4 align-items-start">
+        <div class="col-12 reveal">
+          <div class="glass p-3 rounded-4">
+            <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+              <div>
+                <h2 class="h4 fw-bold mb-1">Formulario por pasos</h2>
+                <div class="text-body-secondary">Frontend reactivo + backend con <code>clean_*</code>.</div>
+              </div>
+              <div class="hero-badge"><i class="bi bi-shield-check"></i>Entrada segura</div>
+            </div>
+
+            <ul class="nav nav-pills nav-fill gap-2" id="pasos" aria-label="Pasos">
+              <li class="nav-item">
+                <button class="nav-link active" type="button" data-step-indicator="0" disabled>
+                  <span class="badge text-bg-light me-2">1</span>Principales
+                </button>
+              </li>
+              <li class="nav-item">
+                <button class="nav-link" type="button" data-step-indicator="1" disabled>
+                  <span class="badge text-bg-light me-2">2</span>Secundarios
+                </button>
+              </li>
+              <li class="nav-item">
+                <button class="nav-link" type="button" data-step-indicator="2" disabled>
+                  <span class="badge text-bg-light me-2">3</span>Terciarios
+                </button>
+              </li>
+            </ul>
+
+            <div id="alerta" class="alert d-none" role="alert"></div>
+
+            <form method="post" id="formulario" class="needs-validation" novalidate>
+              {% csrf_token %}
+
+              <section data-step="0">
+                <h6 class="mb-3">Datos principales</h6>
+
+                <div class="mb-3">
+                  <label class="form-label" for="{{ form.nombre.id_for_label }}">{{ form.nombre.label }}</label>
+                  {{ form.nombre }}
+                  <div class="form-text">{{ form.nombre.field.widget.attrs.title }}</div>
+                  <div class="invalid-feedback" data-error-for="nombre"></div>
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label" for="{{ form.edad.id_for_label }}">{{ form.edad.label }}</label>
+                  {{ form.edad }}
+                  <div class="form-text">{{ form.edad.field.widget.attrs.title }}</div>
+                  <div class="invalid-feedback" data-error-for="edad"></div>
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label" for="{{ form.email.id_for_label }}">{{ form.email.label }}</label>
+                  {{ form.email }}
+                  <div class="form-text">{{ form.email.field.widget.attrs.title }}</div>
+                  <div class="invalid-feedback" data-error-for="email"></div>
+                </div>
+              </section>
+
+              <section data-step="1" class="d-none">
+                <h6 class="mb-3">Datos secundarios</h6>
+
+                <div class="mb-3">
+                  <label class="form-label" for="{{ form.curp.id_for_label }}">{{ form.curp.label }}</label>
+                  {{ form.curp }}
+                  <div class="form-text">{{ form.curp.field.widget.attrs.title }}</div>
+                  <div class="invalid-feedback" data-error-for="curp"></div>
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label" for="{{ form.rfc.id_for_label }}">{{ form.rfc.label }}</label>
+                  {{ form.rfc }}
+                  <div class="form-text">{{ form.rfc.field.widget.attrs.title }}</div>
+                  <div class="invalid-feedback" data-error-for="rfc"></div>
+                </div>
+              </section>
+
+              <section data-step="2" class="d-none">
+                <h6 class="mb-3">Datos terciarios</h6>
+
+                <div class="mb-3">
+                  <label class="form-label" for="{{ form.direccion.id_for_label }}">{{ form.direccion.label }}</label>
+                  {{ form.direccion }}
+                  <div class="form-text">{{ form.direccion.field.widget.attrs.title }}</div>
+                  <div class="invalid-feedback" data-error-for="direccion"></div>
+                </div>
+              </section>
+
+              <div class="d-flex gap-2 mt-3">
+                <button type="button" class="btn btn-aurora-outline w-50" id="btnAtras">Atrás</button>
+                <button type="button" class="btn btn-aurora w-50" id="btnSiguiente">Siguiente</button>
+                <button type="submit" class="btn btn-aurora w-50 d-none" id="btnEnviar">Enviar</button>
+              </div>
+            </form>
+
+            {% if resultado and resultado.status == 'ok' %}
+            <pre class="mt-3 bg-light p-3 rounded-4 small">{{ resultado.data }}</pre>
+            {% endif %}
+          </div>
+        </div>
+
+        <div class="col-12 reveal" id="registros">
+          <div class="glass p-3 rounded-4">
+            <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+              <div>
+                <h2 class="h5 fw-bold mb-1">Registros</h2>
+                <div class="text-body-secondary">Se guardan cuando el backend valida.</div>
+              </div>
+              <div class="hero-badge"><i class="bi bi-journal-text"></i>Backend</div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="table table-sm table-hover align-middle mb-0">
+                <thead class="table-light">
+                  <tr class="text-secondary">
+                    <th>Nombre</th>
+                    <th>Edad</th>
+                    <th>Email</th>
+                    <th>CURP</th>
+                    <th>RFC</th>
+                    <th>Dirección</th>
+                    <th>Fecha</th>
+                  </tr>
+                </thead>
+                <tbody id="registrosBody">
+                  {% for r in registros %}
+                  <tr>
+                    <td>{{ r.nombre }}</td>
+                    <td>{{ r.edad }}</td>
+                    <td>{{ r.email }}</td>
+                    <td>{{ r.curp }}</td>
+                    <td>{{ r.rfc }}</td>
+                    <td>{{ r.direccion }}</td>
+                    <td class="text-secondary">{{ r.created_at|date:"Y-m-d H:i" }}</td>
+                  </tr>
+                  {% empty %}
+                  <tr>
+                    <td colspan="7" class="text-secondary py-3">Aún no hay registros.</td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+  const form = document.getElementById("formulario");
+  const alerta = document.getElementById("alerta");
+  const btnAtras = document.getElementById("btnAtras");
+  const btnSiguiente = document.getElementById("btnSiguiente");
+  const btnEnviar = document.getElementById("btnEnviar");
+  const sections = Array.from(form.querySelectorAll("section[data-step]"));
+  const indicators = Array.from(document.querySelectorAll("[data-step-indicator]"));
+
+  const fieldToStep = {
+    nombre: 0,
+    edad: 0,
+    email: 0,
+    curp: 1,
+    rfc: 1,
+    direccion: 2,
+  };
+
+  let currentStep = 0;
+
+  function setAlert(type, message) {
+    alerta.classList.remove("d-none", "alert-success", "alert-danger");
+    alerta.classList.add(type === "ok" ? "alert-success" : "alert-danger");
+    alerta.textContent = message;
+  }
+
+  function clearFieldErrors() {
+    form.querySelectorAll(".is-invalid").forEach((el) => el.classList.remove("is-invalid"));
+    form.querySelectorAll(".is-valid").forEach((el) => el.classList.remove("is-valid"));
+    form.querySelectorAll("[data-error-for]").forEach((el) => (el.textContent = ""));
+  }
+
+  function clearTouched() {
+    sections
+      .flatMap((sec) => Array.from(sec.querySelectorAll("input, textarea, select")))
+      .forEach((input) => {
+        delete input.dataset.touched;
+      });
+  }
+
+  function applyBackendErrors(errors) {
+    // errors viene como objeto: { campo: ["msg"], ... }
+    for (const [name, messages] of Object.entries(errors || {})) {
+      const input = form.querySelector(`[name="${CSS.escape(name)}"]`);
+      const errorBox = form.querySelector(`[data-error-for="${CSS.escape(name)}"]`);
+      if (input) input.classList.add("is-invalid");
+      if (errorBox) errorBox.textContent = Array.isArray(messages) ? messages.join(" ") : String(messages);
+    }
+  }
+
+  function showStep(stepIndex) {
+    currentStep = stepIndex;
+    sections.forEach((sec, idx) => {
+      sec.classList.toggle("d-none", idx !== stepIndex);
+    });
+
+    indicators.forEach((btn, idx) => {
+      btn.classList.toggle("active", idx === stepIndex);
+    });
+
+    btnAtras.disabled = stepIndex === 0;
+    btnSiguiente.classList.toggle("d-none", stepIndex === sections.length - 1);
+    btnEnviar.classList.toggle("d-none", stepIndex !== sections.length - 1);
+
+    // foco al primer input del paso
+    const firstInput = sections[stepIndex].querySelector("input, textarea, select");
+    if (firstInput) firstInput.focus();
+  }
+
+  function getStepFields(stepIndex) {
+    return Array.from(sections[stepIndex].querySelectorAll("input, textarea, select"));
+  }
+
+  function setFieldValidityUI(input, force = false) {
+    const name = input.getAttribute("name");
+    const errorBox = name ? form.querySelector(`[data-error-for="${CSS.escape(name)}"]`) : null;
+
+    const touched = input.dataset.touched === "1";
+    if (!force && !touched) {
+      // Aún no lo tocó el usuario: no mostramos feedback.
+      input.classList.remove("is-valid", "is-invalid");
+      if (errorBox) errorBox.textContent = "";
+      return true;
+    }
+
+    // Mensajes amigables (sin pisar el backend)
+    input.setCustomValidity("");
+    if (input.validity.valueMissing) {
+      input.setCustomValidity("Este campo es obligatorio");
+    } else if (input.validity.typeMismatch && input.type === "email") {
+      input.setCustomValidity("Ingresa un correo válido");
+    } else if (input.validity.rangeUnderflow || input.validity.rangeOverflow) {
+      input.setCustomValidity("El valor está fuera del rango permitido");
+    } else if (input.validity.patternMismatch) {
+      // el title ya explica el formato
+      input.setCustomValidity(input.getAttribute("title") || "Formato inválido");
+    }
+
+    const isValid = input.checkValidity();
+    input.classList.toggle("is-valid", isValid);
+    input.classList.toggle("is-invalid", !isValid);
+    if (errorBox) errorBox.textContent = isValid ? "" : input.validationMessage;
+    return isValid;
+  }
+
+  function validateStep(stepIndex) {
+    const inputs = getStepFields(stepIndex);
+    let allValid = true;
+    inputs.forEach((input) => {
+      // al validar un paso por navegación, forzamos feedback
+      input.dataset.touched = "1";
+      const valid = setFieldValidityUI(input, true);
+      allValid = allValid && valid;
+    });
+    return allValid;
+  }
+
+  // Validaciones reactivas: en cuanto empieza a escribir
+  sections
+    .flatMap((sec) => Array.from(sec.querySelectorAll("input, textarea, select")))
+    .forEach((input) => {
+      input.addEventListener("input", () => {
+        input.dataset.touched = "1";
+        setFieldValidityUI(input);
+      });
+      input.addEventListener("change", () => {
+        input.dataset.touched = "1";
+        setFieldValidityUI(input);
+      });
+    });
+
+  btnSiguiente.addEventListener("click", () => {
+    if (!validateStep(currentStep)) {
+      setAlert("error", "Corrige los campos de este paso antes de continuar.");
+      return;
+    }
+    alerta.classList.add("d-none");
+    showStep(currentStep + 1);
+  });
+
+  btnAtras.addEventListener("click", () => {
+    alerta.classList.add("d-none");
+    showStep(Math.max(0, currentStep - 1));
+  });
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    clearFieldErrors();
+
+    // valida todos los pasos antes de enviar
+    const allValid = sections.every((_, idx) => validateStep(idx));
+
+    // 1) Validación FRONT (pattern, required, etc.)
+    if (!allValid || !form.checkValidity()) {
+      form.classList.add("was-validated");
+      setAlert("error", "Hay errores en el frontend. Revisa los campos.");
+      // llevar al primer paso con error
+      const firstInvalid = form.querySelector(".is-invalid");
+      if (firstInvalid) {
+        const step = fieldToStep[firstInvalid.name] ?? 0;
+        showStep(step);
+        firstInvalid.focus();
+      }
+      return;
+    }
+
+    // 2) Validación BACK (Django)
+    try {
+      const formData = new FormData(form);
+      const response = await fetch("", {
+        method: "POST",
+        body: formData,
+        headers: {
+          "X-Requested-With": "XMLHttpRequest",
+        },
+      });
+
+      const data = await response.json();
+      if (response.ok && data.status === "ok") {
+        setAlert("ok", data.mensaje);
+        form.reset();
+        form.classList.remove("was-validated");
+        showStep(0);
+        clearTouched();
+
+        // Inserta el registro nuevo al inicio de la tabla (sin recargar)
+        const tbody = document.getElementById("registrosBody");
+        if (tbody && data.data) {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+                        <td>${data.data.nombre ?? ""}</td>
+                        <td>${data.data.edad ?? ""}</td>
+                        <td>${data.data.email ?? ""}</td>
+                        <td>${data.data.curp ?? ""}</td>
+                        <td>${data.data.rfc ?? ""}</td>
+                        <td>${data.data.direccion ?? ""}</td>
+                        <td class="text-secondary">ahora</td>
+                    `;
+          tbody.prepend(tr);
+        }
+      } else {
+        setAlert("error", data.mensaje || "Algo salió mal");
+        applyBackendErrors(data.errors);
+
+        // ir al primer paso con error de backend
+        const names = Object.keys(data.errors || {});
+        if (names.length > 0) {
+          const step = fieldToStep[names[0]] ?? 0;
+          showStep(step);
+          const input = form.querySelector(`[name="${CSS.escape(names[0])}"]`);
+          if (input) input.focus();
+        }
+      }
+    } catch (err) {
+      setAlert("error", "Error de red o servidor.");
+      console.error(err);
+    }
+  });
+
+  // init
+  showStep(0);
+</script>
+{% endblock %} {% block footer %}
+<div class="container pb-4">
+  <p class="text-center text-secondary small mb-0">&copy; 2026 Validaciones de Entrada</p>
+</div>
+{% endblock %}

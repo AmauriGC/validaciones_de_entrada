@@ -1,0 +1,86 @@
+:root {
+  --cafe-950: #1b1410;
+  --cafe-900: #2a1e18;
+  --cafe-800: #3a2a22;
+  --cafe-700: #5a3d2e;
+  --cafe-200: #eadfd7;
+  --cafe-100: #f3ece7;
+  --cream: #fbfaf9;
+  --slate: #6c757d;
+}
+
+body {
+  background: linear-gradient(180deg, var(--cafe-100) 0%, var(--cream) 60%);
+}
+
+.cafe-theme .hero {
+  background: radial-gradient(1200px circle at top left, rgba(234, 223, 215, 0.18), transparent 60%),
+    linear-gradient(135deg, var(--cafe-900) 0%, var(--cafe-950) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.cafe-theme .card {
+  border-radius: 1.25rem;
+}
+
+.cafe-theme .card-header {
+  background: linear-gradient(135deg, var(--cafe-900) 0%, var(--cafe-950) 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.cafe-theme .badge-cafe {
+  background-color: var(--cafe-200);
+  color: var(--cafe-900);
+}
+
+.cafe-theme .nav-pills .nav-link {
+  border: 1px solid rgba(42, 30, 24, 0.12);
+  background: rgba(251, 250, 249, 0.75);
+  color: var(--cafe-900);
+}
+
+.cafe-theme .nav-pills .nav-link.active {
+  background: linear-gradient(135deg, var(--cafe-700) 0%, var(--cafe-900) 100%);
+  border-color: rgba(0, 0, 0, 0.05);
+  color: #fff;
+}
+
+.cafe-theme .btn-cafe {
+  background: linear-gradient(135deg, var(--cafe-700) 0%, var(--cafe-900) 100%);
+  border: none;
+  color: #fff;
+}
+
+.cafe-theme .btn-cafe:hover {
+  filter: brightness(1.05);
+  color: #fff;
+}
+
+.cafe-theme .btn-outline-cafe {
+  border-color: rgba(42, 30, 24, 0.35);
+  color: var(--cafe-900);
+  background: rgba(251, 250, 249, 0.85);
+}
+
+.cafe-theme .btn-outline-cafe:hover {
+  background: var(--cafe-200);
+  color: var(--cafe-900);
+  border-color: rgba(42, 30, 24, 0.35);
+}
+
+.cafe-theme .form-text {
+  color: rgba(42, 30, 24, 0.65) !important;
+}
+
+.cafe-theme .table thead th {
+  white-space: nowrap;
+}
+
+.cafe-theme .table td {
+  vertical-align: middle;
+}
+
+/* Hace la tabla usable en móviles: scroll horizontal sin romper layout */
+.cafe-theme .table-responsive {
+  -webkit-overflow-scrolling: touch;
+}
